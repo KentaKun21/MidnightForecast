@@ -18,9 +18,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
         run: |
-          sdkmanager --sdk_root="$ANDROID_HOME" \
+          sdkmanager --install \
             "platforms;android-34" \
             "build-tools;34.0.0"
 
